@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Auto Refresher</title>
+  <style>
+    body {
+      width: 300px;
+      padding: 15px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    h2 {
+      margin: 0 0 10px 0;
+      font-size: 18px;
+      color: #333;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    label {
+      font-size: 12px;
+      color: #666;
+    }
+    input[type="text"] {
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .buttons {
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    #startBtn {
+      background-color: #4CAF50;
+      color: white;
+    }
+    #startBtn:hover {
+      background-color: #45a049;
+    }
+    #stopBtn {
+      background-color: #f44336;
+      color: white;
+    }
+    #stopBtn:hover {
+      background-color: #da190b;
+    }
+    #status {
+      font-size: 12px;
+      text-align: center;
+      margin-top: 5px;
+      color: #888;
+    }
+    .active-status {
+      color: #4CAF50 !important;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Auto Refresher</h2>
+    <div class="input-group">
+      <label for="urlInput1">Website URL 1</label>
+      <input type="text" id="urlInput1" placeholder="https://example.com" />
+    </div>
+    <div class="input-group">
+      <label for="urlInput2">Website URL 2</label>
+      <input type="text" id="urlInput2" placeholder="https://another-example.com" />
+    </div>
+    <div class="buttons">
+      <button id="startBtn">Start</button>
+      <button id="stopBtn">Stop</button>
+    </div>
+    <div id="status">Inactive</div>
+    <div id="timer" style="display: none; text-align: center; font-size: 14px; color: #666; margin-top: 5px;">
+      Next refresh in: <span id="timeLeft">--</span>s
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
